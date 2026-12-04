@@ -127,15 +127,16 @@ You should see `"state": "RUNNING"` for both the connector and its task.
 
 ### What's already there
 
-The codebase ships with **unit tests** for the frontend and backend, plus focused API/security and browser-test coverage added for this assessment. The intent is that the QA team uses this as a starting point and builds out coverage from here.
+The assessment added focused unit/component, API/security slice, and browser-smoke coverage. See the [QE closeout](../QE_CLOSEOUT.md), [test strategy](../TEST_STRATEGY.md), [case inventory](../TEST_CASES.md), [AI journal](../AI_WORKING_JOURNAL.md), and [walkthrough guide](../WALKTHROUGH_GUIDE.md) for scope, results, limitations, and submission preparation.
 
 | Layer | Framework | Status |
 |-------|-----------|--------|
-| Backend unit tests | JUnit 5, Mockito, AssertJ | Provided — some may need fixing |
-| Frontend unit tests | Vitest, Testing Library | Provided |
-| E2E tests | Playwright | Three smoke journeys added; require full stack to run |
+| Backend unit tests | JUnit 5, Mockito, AssertJ | Claims domain: 10 passed |
+| Frontend unit/component tests | Vitest, Testing Library | 23 passed; component coverage is currently focused on the claim status badge |
+| E2E tests | Playwright | Three smoke journeys discoverable; not executed without browser/full stack |
 | Contract tests | Pact | Scaffolded — empty |
-| Integration tests | MockMvc, Testcontainers | Two API/security slice tests added; container-backed tests remain pending |
+| API/security slice tests | MockMvc | Two passed; use cases are mocked |
+| Container-backed integration | Testcontainers | Not implemented |
 | Architecture tests | ArchUnit | Provided |
 
 ### What's been disabled
@@ -154,13 +155,11 @@ To keep the build simple and focused on the app itself, the following have been 
 
 Remaining QA areas:
 
-- Fix and extend unit tests (a broken test exists as a starting point)
-- Extend API integration tests and add container-backed tests using Testcontainers
-- Build out Pact contract tests between BFF and Claims Service
-- Write Playwright E2E tests for the main user journeys
-- Add load/performance tests (K6, Gatling, etc.)
-- Create a test strategy document
-- Write manual test scripts
+- Execute and extend Playwright journeys against an available complete stack, including claim creation and admin status update.
+- Add persistence, ownership, and role-authorization tests; add BFF/Claims contract tests.
+- Verify Kafka/CDC delivery and duplicate handling, WebSocket behavior, and cache invalidation.
+- Expand accessible user-facing component and form-interaction coverage.
+- Add agreed performance/load and visual checks where useful.
 
 ### Run existing unit tests
 
