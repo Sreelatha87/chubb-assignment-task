@@ -17,12 +17,13 @@ I identified Redis and dashboard aggregation as secondary risk: stale cache valu
 - **Frontend component and schema tests:** status labels, status-transition UI rules, authentication validation, and claim boundary validation.
 - **Frontend E2E smoke journeys (JavaScript):** claimant login/submission-route access, invalid login feedback, and admin login/admin route access. Page objects, reusable role-based fixtures, and test-user data keep setup shared.
 - **Claims domain unit tests:** future dates, field limits, amount limits, status transitions, and domain-event generation.
+- **Claims API/security integration slice:** MockMvc verifies unauthenticated requests are rejected and authenticated JWT subjects are passed into the claimant query. Use cases are mocked; this does not verify persistence or BFF integration.
 - **Configuration defect coverage:** corrected and documented the BFF default from `8080` to `8090` in the UI and OpenAPI contract.
 
 ### Deliberately left out of this sprint
 
 - Exhaustive browser coverage and visual snapshots.
-- Full Keycloak, Testcontainers, CDC, Kafka, and WebSocket integration suites.
+- Full UI-to-BFF-to-Claims journeys, Keycloak/Testcontainers integration, CDC, Kafka, and WebSocket integration suites.
 - Contract/Pact suites.
 - Load testing.
 
@@ -66,7 +67,7 @@ cd ../claims-service
 ./mvnw.cmd test
 ```
 
-All frontend test code is JavaScript: Playwright config/specs/helpers use `.mjs`, and Vitest tests/setup use `.js`. Backend domain tests remain Java/JUnit for the Java Claims Service.
+All frontend test code is JavaScript: Playwright config/specs/helpers use `.mjs`, and Vitest tests/setup use `.js`. Backend domain and MVC tests use Java/JUnit for the Java Claims Service.
 
 ## Recommended next tests
 

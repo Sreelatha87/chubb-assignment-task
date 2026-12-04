@@ -7,9 +7,10 @@ This report lists the automated cases implemented for the assessment. “Passed�
 | Suite | Cases | Result |
 |---|---:|---|
 | Frontend Vitest unit/component | 23 | Passed |
-| Claims Service JUnit domain | 10 | Passed |
+| Claims Service JUnit domain unit | 10 | Passed |
+| Claims Service MockMvc API/security integration | 2 | Passed |
 | Playwright E2E | 3 | Not run — Docker/full stack unavailable |
-| **Total** | **36** | **33 passed; 3 pending environment** |
+| **Total** | **38** | **35 passed; 3 pending environment** |
 
 ## Frontend unit and component tests
 
@@ -78,6 +79,17 @@ This report lists the automated cases implemented for the assessment. “Passed�
 | BE-STATUS-02 | Transition from `UNDER_REVIEW` | Allows `APPROVED`, `REJECTED`, and `SUBMITTED`; disallows `CLOSED` | Passed |
 | BE-STATUS-03 | Transition from terminal statuses | `APPROVED` and `REJECTED` may close; `CLOSED` cannot reopen | Passed |
 
+## Claims API and security integration tests
+
+### Claims controller web slice — `src/test/java/com/example/demo/adapter/in/web/ClaimControllerWebMvcTest.java`
+
+These MockMvc tests exercise the HTTP route and Spring Security filter chain without Docker. Application use cases are mocked, so these do not verify persistence or BFF integration.
+
+| ID | Scenario | Expected result | Status |
+|---|---|---|---|
+| API-CLAIMS-01 | Request claimant claims without a JWT | API returns `401 Unauthorized` | Passed |
+| API-CLAIMS-02 | Request claimant claims with a JWT subject | API returns `200` and the use case receives that subject as the user ID | Passed |
+
 ## Playwright end-to-end cases
 
 Specs use JavaScript page objects and shared role fixtures. Playwright discovered all three tests with `npx playwright test --list`. They were **not executed** because Docker and the full stack are unavailable in this environment.
@@ -98,7 +110,7 @@ npm test
 # E2E suite (requires Docker stack running)
 npm run test:e2e
 
-# Claims Service domain suite
+# Claims Service domain and MVC API suites
 cd ..\claims-service
 .\mvnw.cmd test
 ```

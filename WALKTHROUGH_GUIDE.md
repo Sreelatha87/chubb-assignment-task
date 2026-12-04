@@ -46,7 +46,7 @@ Show:
 
 ### 4. Demonstrate and report results — 4 minutes
 
-Run `npm test` and show all 23 frontend tests passing. If appropriate, run `.\mvnw.cmd test` and show the 10 Claims Service domain tests passing.
+Run `npm test` and show all 23 frontend tests passing. If appropriate, run `.\mvnw.cmd test` and show the 12 Claims Service tests passing (10 domain unit tests and 2 MockMvc API/security tests).
 
 Then show `npx playwright test --list`. Be explicit: it discovers 3 tests, but discovery is not execution. Full execution needs a browser and the running UI, BFF, and auth services; Docker restrictions prevented that here.
 
@@ -68,7 +68,7 @@ Point out that live claim submission, authorization, database persistence, Kafka
 
 ### “Are the integration tests complete?”
 
-“Not fully. Three Playwright smoke journeys are implemented and discoverable, but weren't run here. They cover login and navigation, not a full claim submission and status update through the backend. I would not claim the integration requirement is fully verified until those run against a live environment and the complete claim flow is covered.”
+“Partially. Two MockMvc tests run through the Claims HTTP route and Spring Security filter chain, with use cases mocked. Three Playwright smoke journeys are implemented and discoverable, but weren't run here. I would not claim full UI-to-backend, persistence, or messaging integration is verified until those run against a live environment and the complete claim flow is covered.”
 
 ### “What did AI contribute, and how did you verify it?”
 

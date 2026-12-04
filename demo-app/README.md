@@ -127,15 +127,15 @@ You should see `"state": "RUNNING"` for both the connector and its task.
 
 ### What's already there
 
-The codebase ships with **unit tests** across all three tiers and scaffolding for more advanced testing types. The intent is that the QA team uses this as a starting point and builds out coverage from here.
+The codebase ships with **unit tests** for the frontend and backend, plus focused API/security and browser-test coverage added for this assessment. The intent is that the QA team uses this as a starting point and builds out coverage from here.
 
 | Layer | Framework | Status |
 |-------|-----------|--------|
 | Backend unit tests | JUnit 5, Mockito, AssertJ | Provided — some may need fixing |
 | Frontend unit tests | Vitest, Testing Library | Provided |
-| E2E tests | Playwright | Scaffolded — empty |
+| E2E tests | Playwright | Three smoke journeys added; require full stack to run |
 | Contract tests | Pact | Scaffolded — empty |
-| Integration tests | Testcontainers | Scaffolded — empty |
+| Integration tests | MockMvc, Testcontainers | Two API/security slice tests added; container-backed tests remain pending |
 | Architecture tests | ArchUnit | Provided |
 
 ### What's been disabled
@@ -152,10 +152,10 @@ To keep the build simple and focused on the app itself, the following have been 
 
 ### QA team scope
 
-The app is a blank canvas for testing. Suggested areas:
+Remaining QA areas:
 
 - Fix and extend unit tests (a broken test exists as a starting point)
-- Add integration tests using Testcontainers
+- Extend API integration tests and add container-backed tests using Testcontainers
 - Build out Pact contract tests between BFF and Claims Service
 - Write Playwright E2E tests for the main user journeys
 - Add load/performance tests (K6, Gatling, etc.)

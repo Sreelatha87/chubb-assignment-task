@@ -27,11 +27,13 @@
    - Used page objects, shared login fixtures, and centralized test users. Did not add a generic utility module because the current three journeys did not have repeated helper logic that justified one.
 9. **Corrected the runner diagnosis after reproducing the user's command.**
    - The initial error discussion considered Vitest/Playwright runner confusion. Running `npx playwright test` from the UI project showed that Playwright discovers all three tests; execution stops because the Chromium headless executable is missing. Docker/full-stack services are also unavailable here.
+10. **Added a Docker-free Claims API/security slice.**
+    - MockMvc exercises the real Claims controller route and Spring Security chain: unauthenticated access returns 401, and a JWT subject is passed to the claimant query. Use cases are mocked, so this is not represented as a persistence or full-stack integration test.
 
 ## Verification plan
 
 - Run frontend Vitest suite.
-- Run Maven domain tests for Claims Service.
+- Run all Claims Service domain and MVC API tests.
 - Run Playwright only against a confirmed healthy Docker stack.
 - Confirm Playwright discovers the JavaScript suite using `npx playwright test --list`.
 
@@ -42,7 +44,8 @@ This is a decision summary, not a verbatim transcript of every prompt. AI-assist
 | Suite | Candidate review checklist | Execution evidence |
 |---|---|---|
 | Frontend Vitest (`src/features/**/*.test.js`) | [ ] I reviewed the validation boundaries, transition cases, and accessible status-badge assertions and agree they represent intended behavior. | 23 tests passed locally. |
-| Claims Service JUnit (`src/test/java/.../ClaimTest.java`, `ClaimStatusTest.java`) | [ ] I reviewed claim validation, event assertions, and transition expectations and agree they represent intended domain behavior. | 10 tests passed locally. |
+| Claims Service domain JUnit (`src/test/java/.../ClaimTest.java`, `ClaimStatusTest.java`) | [ ] I reviewed claim validation, event assertions, and transition expectations and agree they represent intended domain behavior. | 10 tests passed locally. |
+| Claims API/security MVC (`src/test/java/.../ClaimControllerWebMvcTest.java`) | [ ] I reviewed the 401 behavior and verified that JWT subject ownership is passed to the list use case; I understand downstream use cases are mocked. | 2 tests passed locally. |
 | Playwright (`tests/e2e/claims.spec.mjs`) | [ ] I reviewed the login and role-navigation scenarios and understand they are smoke journeys, not full claim/backend integration coverage. | 3 tests discovered; execution blocked by missing browser and unavailable Docker/full stack. |
 
 Candidate sign-off: **Pending candidate review**. Do not mark the suite signed off until each checklist item has been reviewed and the Playwright limitation has been disclosed.
