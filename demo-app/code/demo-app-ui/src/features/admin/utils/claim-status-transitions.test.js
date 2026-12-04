@@ -12,7 +12,7 @@ describe('claim status transitions', () => {
     ['APPROVED', ['CLOSED']],
     ['REJECTED', ['CLOSED']],
     ['CLOSED', []],
-  ] as const)('offers only valid transitions from %s', (status, expected) => {
+  ])('offers only valid transitions from %s', (status, expected) => {
     expect(getValidTransitions(status)).toEqual(expected);
   });
 
@@ -23,6 +23,6 @@ describe('claim status transitions', () => {
   });
 
   it('does not infer transitions for an unknown status', () => {
-    expect(getValidTransitions('UNKNOWN' as never)).toEqual([]);
+    expect(getValidTransitions('UNKNOWN')).toEqual([]);
   });
 });

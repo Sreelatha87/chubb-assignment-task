@@ -21,8 +21,8 @@
    - A test that merely depends on Docker without clean setup would produce environment noise rather than meaningful defects.
 6. **Restored missing Maven wrapper metadata.**
    - This was not an application defect, but it would prevent both backend test suites from running consistently.
-7. **Moved Playwright code to JavaScript.**
-   - Added shared page objects, role-based fixtures, and environment-overridable demo user data. Vitest tests remain TypeScript to match the frontend implementation.
+7. **Moved all frontend test code to JavaScript.**
+   - Playwright uses JavaScript modules with shared page objects, role-based fixtures, and configurable demo users. Vitest tests, setup, and config now use `.js`/`.mjs`; backend JUnit tests remain Java as appropriate for the Java service.
 
 ## Verification plan
 

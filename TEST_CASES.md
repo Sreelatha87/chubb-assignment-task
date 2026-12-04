@@ -13,7 +13,7 @@ This report lists the automated cases implemented for the assessment. “Passed�
 
 ## Frontend unit and component tests
 
-### Claim status transitions — `src/features/admin/utils/claim-status-transitions.test.ts`
+### Claim status transitions — `src/features/admin/utils/claim-status-transitions.test.js`
 
 | ID | Scenario | Expected result | Status |
 |---|---|---|---|
@@ -25,7 +25,7 @@ This report lists the automated cases implemented for the assessment. “Passed�
 | FE-STATUS-06 | Compare transition statuses with labels | Every status has a readable label | Passed |
 | FE-STATUS-07 | Query an unsupported status | Empty transition list is returned | Passed |
 
-### Authentication validation — `src/features/auth/schemas/auth-schemas.test.ts`
+### Authentication validation — `src/features/auth/schemas/auth-schemas.test.js`
 
 | ID | Scenario | Expected result | Status |
 |---|---|---|---|
@@ -37,7 +37,7 @@ This report lists the automated cases implemented for the assessment. “Passed�
 | FE-AUTH-06 | Signup password has no number | Validation fails | Passed |
 | FE-AUTH-07 | Login with empty email and password | Validation fails | Passed |
 
-### Claim submission validation — `src/features/claims/schemas/claim-schemas.test.ts`
+### Claim submission validation — `src/features/claims/schemas/claim-schemas.test.js`
 
 | ID | Scenario | Expected result | Status |
 |---|---|---|---|
@@ -49,7 +49,7 @@ This report lists the automated cases implemented for the assessment. “Passed�
 | FE-CLAIM-06 | Location is shorter than five characters and description shorter than ten | Both validations fail | Passed |
 | FE-CLAIM-07 | Complete claim has all required valid fields | Full claim schema accepts data | Passed |
 
-### Claim status badge — `src/features/claims/components/claim-status-badge.test.tsx`
+### Claim status badge — `src/features/claims/components/claim-status-badge.test.js`
 
 | ID | Scenario | Expected result | Status |
 |---|---|---|---|

@@ -179,7 +179,7 @@ cd code/demo-app-ui && npm test
 cd code/demo-app-ui && npm run test:e2e
 ```
 
-Playwright specs, configuration, page objects, and fixtures are JavaScript modules under `code/demo-app-ui/tests/` and `code/demo-app-ui/playwright.config.mjs`. Set `PLAYWRIGHT_BASE_URL`, `E2E_CLAIMANT_EMAIL`, `E2E_CLAIMANT_PASSWORD`, `E2E_ADMIN_EMAIL`, or `E2E_ADMIN_PASSWORD` to override the local defaults.
+All frontend test code is JavaScript. Playwright specs, configuration, page objects, and fixtures use `.mjs`; Vitest tests and setup use `.js`. Backend Claims Service tests remain Java/JUnit. Set `PLAYWRIGHT_BASE_URL`, `E2E_CLAIMANT_EMAIL`, `E2E_CLAIMANT_PASSWORD`, `E2E_ADMIN_EMAIL`, or `E2E_ADMIN_PASSWORD` to override the local defaults.
 
 ---
 

@@ -66,7 +66,7 @@ cd ../claims-service
 ./mvnw.cmd test
 ```
 
-Playwright configuration, page objects, fixtures, and E2E specs are JavaScript. Vitest component and schema tests remain TypeScript to match the UI source.
+All frontend test code is JavaScript: Playwright config/specs/helpers use `.mjs`, and Vitest tests/setup use `.js`. Backend domain tests remain Java/JUnit for the Java Claims Service.
 
 ## Recommended next tests
 
