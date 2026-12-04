@@ -1,6 +1,6 @@
 # Test Case Inventory and Execution Report
 
-This report lists the automated cases implemented for the assessment. “Passed” means the test ran successfully in this environment. “Not run” means the case was discovered by Playwright but needs the live application stack.
+This report lists the automated cases implemented for the assessment. “Passed” means the test ran successfully in this environment. “Not run” means the case was discovered by Playwright but needs the live application stack. Docker-independent suites were rerun on December 4, 2026.
 
 ## Summary
 
@@ -11,6 +11,9 @@ This report lists the automated cases implemented for the assessment. “Passed�
 | Claims Service MockMvc API/security integration | 2 | Passed |
 | Playwright E2E | 3 | Not run — Docker/full stack unavailable |
 | **Total** | **38** | **35 passed; 3 pending environment** |
+
+The latest rerun passed all 12 Claims Service tests and all 23 frontend tests. Playwright discovered three journeys; they were not run because Docker Desktop and the full stack were unavailable.
+Archived output: [Vitest JSON report](reports/vitest-report.json), [Claims domain JUnit summary](reports/claims-domain.txt), [status JUnit summary](reports/claim-status.txt), and [MockMvc API/security summary](reports/claims-api-security.txt).
 
 ## Frontend unit and component tests
 
