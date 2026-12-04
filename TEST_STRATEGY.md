@@ -15,7 +15,7 @@ I identified Redis and dashboard aggregation as secondary risk: stale cache valu
 ### Implemented
 
 - **Frontend component and schema tests:** status labels, status-transition UI rules, authentication validation, and claim boundary validation.
-- **Frontend E2E smoke journeys:** claimant login/submission-route access, invalid login feedback, and admin login/admin route access.
+- **Frontend E2E smoke journeys (JavaScript):** claimant login/submission-route access, invalid login feedback, and admin login/admin route access. Page objects, reusable role-based fixtures, and test-user data keep setup shared.
 - **Claims domain unit tests:** future dates, field limits, amount limits, status transitions, and domain-event generation.
 - **Configuration defect coverage:** corrected and documented the BFF default from `8080` to `8090` in the UI and OpenAPI contract.
 
@@ -63,6 +63,8 @@ npm run test:e2e
 cd ../claims-service
 ./mvnw.cmd test
 ```
+
+Playwright configuration, page objects, fixtures, and E2E specs are JavaScript. Vitest component and schema tests remain TypeScript to match the UI source.
 
 ## Recommended next tests
 
