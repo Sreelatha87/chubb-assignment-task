@@ -49,6 +49,8 @@ These require a running Docker stack and more than the 2–3 hour target. They s
 
 ## How to run
 
+See [TEST_CASES.md](TEST_CASES.md) for the complete case-by-case inventory and execution status.
+
 ```bash
 # Frontend unit/component tests
 cd demo-app/code/demo-app-ui
