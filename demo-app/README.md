@@ -127,7 +127,7 @@ You should see `"state": "RUNNING"` for both the connector and its task.
 
 ### What's already there
 
-The assessment added focused unit/component, API/security slice, and browser-smoke coverage. See the [QE closeout](../QE_CLOSEOUT.md), [test strategy](../TEST_STRATEGY.md), [case inventory](../TEST_CASES.md), [AI journal](../AI_WORKING_JOURNAL.md), and [walkthrough guide](../WALKTHROUGH_GUIDE.md) for scope, results, limitations, and submission preparation.
+The assessment added focused unit/component, API/security slice, and browser-smoke coverage. See the [QE closeout](../QE_CLOSEOUT.md), [test strategy](../TEST_STRATEGY.md), [case inventory](../TEST_CASES.md), and [AI journal](../AI_WORKING_JOURNAL.md) for scope, results, limitations, comparison findings, and next steps.
 
 | Layer | Framework | Status |
 |-------|-----------|--------|
